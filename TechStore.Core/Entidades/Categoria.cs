@@ -1,4 +1,6 @@
-﻿namespace TechStore.Core;
+﻿
+
+namespace TechStore.Core;
 
 public class Categoria
 {
