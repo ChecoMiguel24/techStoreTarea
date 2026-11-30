@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="TechStore.AdoNet/TechStore.AdoNet.csproj" />
   <Project Path="TechStore.Core/TechStore.Core.csproj" />
 </Solution>
