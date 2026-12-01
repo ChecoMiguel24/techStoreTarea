@@ -35,6 +35,7 @@ CREATE TABLE Producto (
     Precio       DECIMAL(10,2)      NOT NULL,
     Stock        INT                NOT NULL,
     IdCategoria  INT                NOT NULL,
+    Marca        NVARCHAR(50)       NULL,          -- Parte F: cambio de esquema
 
     CONSTRAINT PK_Producto           PRIMARY KEY (IdProducto),
     CONSTRAINT UQ_Producto_Codigo    UNIQUE (Codigo),

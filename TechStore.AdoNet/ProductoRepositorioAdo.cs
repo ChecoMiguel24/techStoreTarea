@@ -15,7 +15,7 @@ public class ProductoRepositorioAdo : IProductoRepositorio
         _cadena = cadenaConexion;
     }
 
-    private const string Columnas = "IdProducto, Codigo, Nombre, Precio, Stock, IdCategoria";
+    private const string Columnas = "IdProducto, Codigo, Nombre, Precio, Stock, IdCategoria, Marca";
 
     // Convierte la fila actual del lector en un objeto Producto
     private static Producto Mapear(SqlDataReader dr) => new Producto
@@ -25,7 +25,8 @@ public class ProductoRepositorioAdo : IProductoRepositorio
         Nombre = dr.GetString(2),
         Precio = dr.GetDecimal(3),
         Stock = dr.GetInt32(4),
-        IdCategoria = dr.GetInt32(5)
+        IdCategoria = dr.GetInt32(5),
+        Marca = dr.IsDBNull(6) ? null : dr.GetString(6)
     };
 
     // Ejecuta un SELECT y devuelve todas sus filas como lista
@@ -101,8 +102,8 @@ public class ProductoRepositorioAdo : IProductoRepositorio
         using var cn = new SqlConnection(_cadena);
         cn.Open();
         using var cmd = new SqlCommand(
-            @"INSERT INTO Producto (Codigo, Nombre, Precio, Stock, IdCategoria)
-              VALUES (@codigo, @nombre, @precio, @stock, @idCategoria);
+            @"INSERT INTO Producto (Codigo, Nombre, Precio, Stock, IdCategoria, Marca)
+              VALUES (@codigo, @nombre, @precio, @stock, @idCategoria, @marca);
               SELECT CAST(SCOPE_IDENTITY() AS INT);", cn);
 
         AgregarParametros(cmd, producto);
@@ -119,7 +120,7 @@ public class ProductoRepositorioAdo : IProductoRepositorio
         using var cmd = new SqlCommand(
             @"UPDATE Producto
               SET Codigo = @codigo, Nombre = @nombre, Precio = @precio,
-                  Stock = @stock, IdCategoria = @idCategoria
+                  Stock = @stock, IdCategoria = @idCategoria, Marca = @marca
               WHERE IdProducto = @id", cn);
 
         AgregarParametros(cmd, producto);
@@ -221,9 +222,10 @@ public class ProductoRepositorioAdo : IProductoRepositorio
         tabla.Columns.Add("Precio", typeof(decimal));
         tabla.Columns.Add("Stock", typeof(int));
         tabla.Columns.Add("IdCategoria", typeof(int));
+        tabla.Columns.Add("Marca", typeof(string));
 
         foreach (var p in productos)
-            tabla.Rows.Add(p.Codigo, p.Nombre, p.Precio, p.Stock, p.IdCategoria);
+            tabla.Rows.Add(p.Codigo, p.Nombre, p.Precio, p.Stock, p.IdCategoria, (object?)p.Marca ?? DBNull.Value);
 
         using var cn = new SqlConnection(_cadena);
         cn.Open();
@@ -253,5 +255,6 @@ public class ProductoRepositorioAdo : IProductoRepositorio
         });
         cmd.Parameters.Add("@stock", SqlDbType.Int).Value = p.Stock;
         cmd.Parameters.Add("@idCategoria", SqlDbType.Int).Value = p.IdCategoria;
+        cmd.Parameters.Add("@marca", SqlDbType.NVarChar, 50).Value = (object?)p.Marca ?? DBNull.Value;
     }
 }
