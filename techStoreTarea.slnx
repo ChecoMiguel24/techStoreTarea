@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="TechStore.AdoNet/TechStore.AdoNet.csproj" />
+  <Project Path="TechStore.Consola/TechStore.Consola.csproj" />
   <Project Path="TechStore.Core/TechStore.Core.csproj" />
+  <Project Path="TechStore.EfCore/TechStore.EfCore.csproj" />
 </Solution>
