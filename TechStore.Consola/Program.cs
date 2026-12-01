@@ -40,6 +40,7 @@ while (true)
     Console.WriteLine("10. Probar venta con Rollback (falta de stock)");
     Console.WriteLine("11. Cambiar tecnología (ADO.NET <-> EF Core)");
     Console.WriteLine("12. Ver SQL que genera EF para el reporte");
+    Console.WriteLine("13. Pruebas de rendimiento (ADO.NET vs EF Core)");
     Console.WriteLine(" 0. Salir");
     Console.Write("Opción: ");
 
@@ -62,6 +63,7 @@ while (true)
             case "10": ProbarRollback(); break;
             case "11": CambiarTecnologia(); break;
             case "12": VerSqlReporteEf(); break;
+            case "13": TechStore.Consola.PruebasRendimiento.Ejecutar(cadenaAdo, cadenaEf); break;
             case "0": return;
             default: Console.WriteLine("Opción no válida."); break;
         }

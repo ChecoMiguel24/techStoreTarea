@@ -74,6 +74,14 @@ CREATE TABLE DetalleVenta (
         REFERENCES Producto (IdProducto)
 );
 GO
+
+-- Índices en las FK (SQL Server no los crea solo; EF Core sí lo hace por convención)
+CREATE NONCLUSTERED INDEX IX_Producto_IdCategoria    ON Producto (IdCategoria);
+CREATE NONCLUSTERED INDEX IX_Venta_IdCliente         ON Venta (IdCliente);
+CREATE NONCLUSTERED INDEX IX_DetalleVenta_IdVenta    ON DetalleVenta (IdVenta);
+CREATE NONCLUSTERED INDEX IX_DetalleVenta_IdProducto ON DetalleVenta (IdProducto);
+GO
+
 USE TechStoreDB;
 
 /* =====================================================================
