@@ -2,5 +2,6 @@
   <Project Path="TechStore.AdoNet/TechStore.AdoNet.csproj" />
   <Project Path="TechStore.Consola/TechStore.Consola.csproj" />
   <Project Path="TechStore.Core/TechStore.Core.csproj" />
+  <Project Path="TechStore.DbFirst/TechStore.DbFirst.csproj" Id="0c9f3176-c8ab-4084-97ca-a1178f682236" />
   <Project Path="TechStore.EfCore/TechStore.EfCore.csproj" />
 </Solution>
