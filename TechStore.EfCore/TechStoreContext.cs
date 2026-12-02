@@ -37,6 +37,7 @@ public class TechStoreContext : DbContext
             e.HasIndex(p => p.Codigo).IsUnique();
             e.Property(p => p.Nombre).HasMaxLength(150).IsRequired();
             e.Property(p => p.Precio).HasPrecision(10, 2);
+            e.Property(p => p.Marca).HasMaxLength(50);          // Parte F: NVARCHAR(50) NULL
 
             e.HasOne(p => p.Categoria)
              .WithMany(c => c.Productos)
